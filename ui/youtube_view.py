@@ -28,7 +28,7 @@ class YouTubeView(ctk.CTkFrame):
         self.left_frame = ctk.CTkFrame(self, fg_color="transparent")
         self.left_frame.grid(row=0, column=0, sticky="nsew", padx=20, pady=20)
 
-        self.label = ctk.CTkLabel(self.left_frame, text="YouTube Downloader", font=("Inter", 24, "bold"))
+        self.label = ctk.CTkLabel(self.left_frame, text="YouTube Downloader V1.1", font=("Inter", 24, "bold"))
         self.label.pack(pady=20)
 
         self.url_entry = ctk.CTkEntry(self.left_frame, placeholder_text="貼上 YouTube 連結...", width=400)

@@ -7,7 +7,7 @@ import os
 class MainApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("多功能工具箱 Pro (Modular Edition)")
+        self.title("多功能工具箱 Pro (Modular Edition) V1.1")
         self.geometry("1000x800")
         self.minsize(950, 750) 
         

@@ -51,6 +51,22 @@ class YouTubeDownloader:
         if isinstance(urls, str):
             urls = [urls]
 
+        # 設定 ffmpeg 路徑 (支援 PyInstaller 打包與本機測試)
+        import sys
+        import os
+        
+        ffmpeg_location = None
+        if getattr(sys, 'frozen', False):
+            # PyInstaller 打包後的臨時目錄
+            ffmpeg_dir = sys._MEIPASS
+            if os.path.exists(os.path.join(ffmpeg_dir, 'ffmpeg.exe')):
+                ffmpeg_location = ffmpeg_dir
+        else:
+            # 本地開發目錄 (目前這行會抓取這個 .py 所在的目錄上一層)
+            base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+            if os.path.exists(os.path.join(base_dir, 'ffmpeg.exe')):
+                ffmpeg_location = base_dir
+
         # 根據選擇設定格式
         ydl_opts = {
             'progress_hooks': [progress_callback],
@@ -59,6 +75,10 @@ class YouTubeDownloader:
             'noprogress': True,
             'noplaylist': True, # 強制單一檔案模式，防止動態清單隨機變更導致偏移
         }
+        
+        if ffmpeg_location:
+            ydl_opts['ffmpeg_location'] = ffmpeg_location
+
         
         if format_type in ['MP3', 'WAV']:
             ydl_opts.update({
